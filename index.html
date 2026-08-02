@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Serene — Unisex Salon & Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #faf8f5;
+    --bg-alt: #f0ece5;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --ink-mute: #888;
+    --accent: #8b9d7e;
+    --accent-dark: #6b7d5e;
+    --line: #e6e1d8;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250, 248, 245, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    padding: 1rem 0;
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    padding: 0.6rem 1.3rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent-dark); }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-text .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    margin-bottom: 1.5rem;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--accent-dark);
+  }
+  .hero-text p {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.25s;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .btn-outline {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 200px 200px 8px 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8dfd4 0%, #c9d1bd 100%);
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&auto=format&fit=crop') center/cover;
+    opacity: 0.95;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(26,26,26,0.15));
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 2rem; left: -1.5rem;
+    background: var(--card);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    font-size: 0.85rem;
+    z-index: 2;
+  }
+  .hero-badge strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--accent-dark); font-weight: 600; }
+  .hero-badge span { color: var(--ink-mute); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* SECTION */
+  section { padding: 6rem 0; }
+  .section-head { text-align: center; margin-bottom: 4rem; }
+  .section-head .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  .section-head h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    margin: 1rem 0;
+  }
+  .section-head p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+  }
+
+  /* INTRO STRIP */
+  .intro {
+    background: var(--bg-alt);
+    text-align: center;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .intro-item {
+    padding: 1.5rem;
+  }
+  .intro-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  .intro-item .label {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.25rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--bg); }
+  .service-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.6rem 1.4rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--ink-soft);
+    transition: all 0.25s;
+  }
+  .tab:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: all 0.3s;
+    display: none;
+  }
+  .service-card.show { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border-color: var(--accent);
+  }
+  .service-card .cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  .service-card h3 {
+    font-size: 1.6rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .service-card p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+    min-height: 3rem;
+  }
+  .service-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .service-meta .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .service-meta .price small { font-size: 0.75rem; color: var(--ink-mute); font-family: 'Inter', sans-serif; font-weight: 400; letter-spacing: 0.05em; }
+  .book-btn {
+    padding: 0.55rem 1.2rem;
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .book-btn:hover { background: var(--ink); color: var(--bg); }
+  .service-meta .duration { font-size: 0.8rem; color: var(--ink-mute); }
+
+  /* ABOUT / TEAM */
+  #about {
+    background: var(--bg-alt);
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .team-card {
+    background: var(--card);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.35s;
+    display: flex;
+    flex-direction: column;
+  }
+  .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+  }
+  .team-photo {
+    aspect-ratio: 3/4;
+    background: #ddd;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: all 0.5s;
+  }
+  .team-card:hover .team-photo img {
+    filter: grayscale(0);
+    transform: scale(1.04);
+  }
+  .team-info {
+    padding: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .team-info .role {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+  .team-info h3 {
+    font-size: 1.6rem;
+    margin: 0.3rem 0 0.75rem;
+  }
+  .team-info .bio {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+  .specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--bg-alt);
+    border-radius: 1rem;
+    color: var(--ink-soft);
+  }
+  .team-info .book-with {
+    padding: 0.7rem;
+    text-align: center;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .team-info .book-with:hover { background: var(--accent-dark); }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: var(--bg);
+    text-align: center;
+  }
+  .quote {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .quote::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--accent);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+  .quote .author {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* FOOTER / CONTACT */
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 5rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  footer h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  footer .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  footer .tagline {
+    font-size: 0.9rem;
+    color: #bbb;
+    max-width: 320px;
+    margin-bottom: 1.5rem;
+  }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 0.6rem; font-size: 0.9rem; color: #ccc; }
+  footer li a:hover { color: var(--accent); }
+  .socials { display: flex; gap: 0.75rem; }
+  .socials a {
+    width: 38px; height: 38px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .socials a:hover { background: var(--accent); border-color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; color: var(--ink); }
+    .nav-links.open {
+      display: flex;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      background: var(--bg);
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { max-width: 480px; margin: 0 auto; border-radius: 150px 150px 8px 8px; }
+    .hero-badge { left: 0; }
+    .intro-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    section { padding: 4rem 0; }
+  }
+  @media (max-width: 480px) {
+    .container { padding: 0 1.25rem; }
+    .intro-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#home" class="logo">Serene<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" class="nav-cta">Book Now</a>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Unisex Salon & Spa</span>
+        <h1>Where <em>stillness</em><br>meets style.</h1>
+        <p>A warm space where beauty meets care. We welcome everyone to relax, refresh, and reconnect. From hair, skin, nails, and spa therapies to complete self-care, every experience is designed to leave you feeling confident, radiant, and truly at home.</p>
+        <div class="btn-group">
+          <a href="#services" class="btn btn-primary">Explore Services →</a>
+          <a href="#about" class="btn btn-outline">Meet the Team</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-badge">
+          <strong>10+ Years</strong>
+          <span>Of Craft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+<!-- INTRO STATS -->
+<section class="intro" style="padding: 3.5rem 0;">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-item">
+        <div class="num">10+</div>
+        <div class="label">Services Offered</div>
+      </div>
+      <div class="intro-item">
+        <div class="num">4</div>
+        <div class="label">Experts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Services</span>
+      <h2>Crafted for every <em>you</em>.</h2>
+      <p>From a quick trim to a full day of pampering — explore our full menu and book the one that's calling your name.</p>
+    </div>
+
+    <div class="service-tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="hair">Hair</button>
+      <button class="tab" data-cat="skin">Skin & Face</button>
+      <button class="tab" data-cat="nails">Nails</button>
+      <button class="tab" data-cat="spa">Spa & Massage</button>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Haircut & Styling</h3>
+        <p>Precision cut and blow-dry tailored to your face shape and lifestyle. For all hair types & lengths.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.400 <small> / from</small></span><br><span class="duration">45 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Haircut%20%26%20Styling" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Hair Wash & Hair Spa</h3>
+        <p>Precision cut and blow-dry tailored to your face shape and lifestyle. For all hair types & lengths.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.300 & Rs. 500 <small> / from</small></span><br><span class="duration">45 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Haircut%20%26%20Styling" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Hair Color</h3>
+        <p>Global color, highlights, balayage, or a bold fashion shade — consult & patch test included.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.1500<small> / from</small></span><br><span class="duration">2 hrs</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20Hair%20Color" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Highlights</h3>
+        <p>Precision cut and blow-dry tailored to your face shape and lifestyle. For all hair types & lengths.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.400 <small> / from</small></span><br><span class="duration">45 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Haircut%20%26%20Styling" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Keratin Treatment</h3>
+        <p>Smoothing treatment that tames frizz and adds shine for up to 4 months. Salon-quality hair at home.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.2500-3500<small> / from</small></span><br><span class="duration">3 hrs</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Keratin%20Treatment" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="skin">
+        <span class="cat">Skin & Face</span>
+        <h3>Facial</h3>
+        <p>A 60-minute deep cleanse, exfoliation, massage, and mask customized to your skin's needs.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.1000-2000</span><br><span class="duration">60 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Signature%20Facial" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="skin">
+        <span class="cat">Skin & Face</span>
+        <h3>Deep Cleansing</h3>
+        <p>Advanced hydradermabrasion for plump, dewy skin. Instant glow, no downtime.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.500</span><br><span class="duration">75 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Hydra%20Glow%20Facial" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="skin">
+        <span class="cat">Skin & Face</span>
+        <h3>Threading & Waxing</h3>
+        <p>Precise brow shaping, lip, or full face threading. Full-body waxing also available.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.100-2000<small> / from</small></span><br><span class="duration">15–60 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20Threading%20or%20Waxing" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="nails">
+        <span class="cat">Nails</span>
+        <h3>Classic Manicure</h3>
+        <p>Shape, cuticle care, hand massage, and polish of your choice. Relax & reset.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.1500</span><br><span class="duration">45 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Classic%20Manicure" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="nails">
+        <span class="cat">Nails</span>
+        <h3>Classic Pedicure</h3>
+        <p>Long-lasting Polish of your choice with a soothing foot soak, scrub, and massage.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.2000</span><br><span class="duration">60 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Gel%20Pedicure" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="spa">
+        <span class="cat">Spa & Massage</span>
+        <h3>Basic Massage</h3>
+        <p>Classic full-body relaxation massage to melt away tension and improve circulation.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.1500<small> / 60min</small></span><br><span class="duration">60 / 90 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Swedish%20Massage" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="spa">
+        <span class="cat">Spa & Massage</span>
+        <h3>Deep Tissue Massage</h3>
+        <p>Firm pressure targeting knots, chronic tension, and post-workout recovery.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.2000<small> / 60min</small></span><br><span class="duration">60 / 90 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Deep%20Tissue%20Massage" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="spa">
+        <span class="cat">Spa & Massage</span>
+        <h3>Body Scrub & Wrap</h3>
+        <p>Full-body exfoliation followed by a hydrating wrap. Leaves skin silky and renewed.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.1800</span><br><span class="duration">75 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20a%20Body%20Scrub%20%26%20Wrap" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+      <div class="service-card show" data-cat="hair">
+        <span class="cat">Hair</span>
+        <h3>Men's Grooming</h3>
+        <p>Haircut, beard trim, scalp massage and Hair Wash. The full gentleman's package.</p>
+        <div class="service-meta">
+          <div><span class="price">Rs.700</span><br><span class="duration">40 min</span></div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20Men%27s%20Grooming" target="_blank" class="book-btn">Book</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / TEAM -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Meet the Team</span>
+      <h2>The <em>hands</em> behind the magic.</h2>
+      <p>Our stylists and therapists are handpicked for their craft, empathy, and dedication to making every visit feel like the one you needed. Pick your favorite — or try someone new.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="manju.JPG" />
+        </div>
+        <div class="team-info">
+          <span class="role">CEO</span>
+          <h3>Manju Shrestha</h3>
+          <p class="bio">10 years of experience in Beauty Field.</p>
+          <div class="specialties">
+            <span class="tag">Friendly</span>
+            <span class="tag"></span>
+          </div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20with%20Aria%20Chen" target="_blank" class="book-with">Book with Manju</a>
+        </div>
+      </div>
+ 
+      <div class="team-card">
+        <div class="team-photo">
+           <img src="saru.jpg" />        
+        </div>
+        <div class="team-info">
+          <span class="role">Spa Therapist</span>
+          <h3>Saru</h3>
+          <p class="bio">Committed to delivering exceptional care for everyone with magic Hands that will turn any Massage session into Tranquility. Enjoy the Fun, Relaxed, and Friendly spa session and return with peaceful mind, relaxed body.</p>
+          <div class="specialties">
+            <span class="tag">Massage</span>
+            <span class="tag">Oiling</span>
+            <span class="tag">Relaxation</span>
+          </div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20with%20Marcus%20Bell" target="_blank" class="book-with">Book with Saru</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="pooja.jpg" alt="Sanu" />
+        </div>
+        <div class="team-info">
+          <span class="role">Dedicated Beauty Professional</span>
+          <h3>Pooja </h3>
+          <p class="bio">Passionate about helping every client look and feel their best, our beautician offers a complete range of salon services.</p>
+          <div class="specialties">
+            <span class="tag">Facial</span>
+            <span class="tag">Haircolors</span>
+            <span class="tag">Nails</span>
+          </div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20with%20Priya%20Sharma" target="_blank" class="book-with">Book with Pooja</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="sumit.png" alt="Sumit" />
+        </div>
+        <div class="team-info">
+          <span class="role">Men's Grooming Expert</span>
+          <h3>Sumit</h3>
+          <p class="bio">From fresh haircuts and beard grooming to facials and hair treatments, our stylist is committed to helping you look and feel your best. Enjoy professional grooming services in a welcoming environment designed for comfort, confidence, and relaxation.</p>
+          <div class="specialties">
+            <span class="tag">Hair color</span>
+            <span class="tag">Haircut</span>
+            <span class="tag">Facial</span>
+          </div>
+          <a href="https://wa.me/15550123456?text=Hi%20Serene%2C%20I%27d%20like%20to%20book%20with%20Jamal%20Rivera" target="_blank" class="book-with">Book with Sumit</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="container">
+    <div class="quote">
+      <p>Serene is exactly that — serene. I came in exhausted and walked out brand new. The team treats you like a person, not an appointment slot.</p>
+      <span class="author">— Maya L., Regular Client</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">Serene<span style="color:var(--accent)">.</span></div>
+        <p class="tagline">A unisex salon & spa built on craft, care, and the idea that looking good should feel good, too.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/sereneunisexbeautyandspa?igsh=MXRkNjlyamthaDBqNw%3D%3D" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/profile.php?id=61574301244027&mibextid=wwXIfr&rdid=JJHWcnVIlYRExOH2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1RCGu1oCBL%2F%3Fmibextid%3DwwXIfr" aria-label="Facebook">FB</a>
+          <a href="https://www.tiktok.com/@serene0_03?_r=1&_t=ZS-95iscVQ1q8T" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>Dharagalli,Kathmandu</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Sun – Sat: 9am – 7pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+9703346439> +977</a></li>
+          <li><a href="https://wa.me/9703346439" target="_blank">WhatsApp Us</a></li>
+          <li><a href="mailto:sereneunisexbeautyandspa@gmail.com">sereneunisexbeautyandspa@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Serene Salon & Spa. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Service category filter
+  const tabs = document.querySelectorAll('.tab');
+  const cards = document.querySelectorAll('.service-card');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.add('show');
+        } else {
+          card.classList.remove('show');
+        }
+      });
+    });
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
